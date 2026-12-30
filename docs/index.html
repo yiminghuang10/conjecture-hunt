@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The conjecture hunt</title>
+<meta name="claude:search" content="A one-page illustrated site about using Claude to hunt for counterexamples to open maths conjectures. A forest of trees plots how many ways each number can be made, with a clearing at 41,215,718. Visitors can test any number against Sun's conjecture in the browser, see who found each counterexample first, and read what survived.">
+<meta name="description" content="I asked Claude to find an open conjecture and disprove it. It found two real counterexamples, both already published by someone else. Test one yourself.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yiminghuang10.github.io/conjecture-hunt/">
+<meta property="og:image" content="https://yiminghuang10.github.io/conjecture-hunt/og.png">
+<meta property="og:title" content="My AI broke two maths conjectures. Both were already broken.">
+<meta property="og:description" content="Test any number up to a billion against a disproved conjecture, live in your browser.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Fraunces:opsz,wght@9..144,700&display=swap">
+<style>
+:root{--sky:#ffd9c2;--ink:#10302b;--pine:#123a33;--deep:#0c2723;--pale:#f3efe4;--red:#d92b1f;--mist:#a9cfc0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;color-scheme:light;background:var(--deep);color:var(--pale);font:17px/1.55 Figtree,"Trebuchet MS",sans-serif;overflow-x:clip}
+.in{max-width:1180px;margin:auto}
+section,footer{padding:clamp(48px,7vw,96px) max(5vw,18px)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.num,.big b,#ways,nav a:first-child{font-family:Fraunces,Georgia,serif;font-weight:700!important}
+h1,h2{line-height:1.05;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5.4vw,60px);max-width:none}
+h2{font-size:clamp(29px,4vw,44px);max-width:22ch}
+h3{font-size:22px;line-height:1.2}
+p{max-width:66ch;text-wrap:pretty}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.lead{margin-top:16px;font-size:19px}
+header{background:linear-gradient(#ffe9d6,#ffd0b4 55%,#ffb391);color:var(--ink);position:relative}
+nav{display:flex;flex-wrap:wrap;gap:0 22px;padding:12px max(5vw,18px);align-items:center;font-weight:600}
+nav a{text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
+nav a:first-child{font-weight:800;margin-right:auto}
+.top{padding:clamp(18px,3.5vw,44px) max(5vw,18px) 0}
+#wood{display:block;margin-top:26px;width:100%;height:clamp(330px,46vh,470px);touch-action:pan-y}
+.cap{background:var(--deep);color:var(--pale);padding:0 max(5vw,18px)}
+.cap p{max-width:1180px;margin:auto;padding:14px 0 24px;min-height:4.6em}
+.sky{background:var(--sky);color:var(--ink)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:clamp(28px,5vw,72px)}
+form{display:flex;gap:10px;flex-wrap:wrap}
+label{display:block;font-weight:600;margin-bottom:6px}
+input{flex:1 1 170px;font-family:inherit;font-size:24px;font-weight:800;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:8px;padding:0 14px;height:54px}
+button{font-family:inherit;font-size:17px;font-weight:600;line-height:1.2;min-height:44px;border-radius:8px;border:2px solid var(--ink);background:none;color:var(--ink);padding:8px 14px;cursor:pointer}
+button:hover{background:#ffc3a3}
+form button{background:var(--ink);color:#fff;min-height:54px;padding:8px 22px}form button:hover{background:#1d5247}
+.pre{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#out{margin-top:26px;border-top:2px solid var(--ink);padding-top:18px;min-height:236px}
+#ways{font-size:clamp(34px,5vw,54px);font-weight:800;line-height:1.05}
+.none #ways{color:#b81d12}
+#eq{list-style:none;margin:14px 0;padding:0}
+#eq li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid #10302b33}
+#eq b{font-variant-numeric:tabular-nums}
+.pine{background:var(--pine)}
+article{margin-top:40px}
+.num{font-size:clamp(40px,6vw,64px);font-weight:800;line-height:1;margin:10px 0 14px;font-variant-numeric:tabular-nums}
+article p+p{margin-top:12px}
+.late{margin:22px 0 18px}
+.late div{height:16px;background:var(--red);border-radius:0 8px 8px 0;min-width:8px}
+.late p{display:flex;justify-content:space-between;gap:16px;font-size:15px;margin-top:7px;max-width:none}
+.late p span:last-child{text-align:right}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:36px 48px;margin-top:44px}
+.big b{display:block;font-size:clamp(38px,4.6vw,54px);line-height:1;font-weight:800;color:#ffb391;margin-bottom:10px}
+.rng{margin-top:56px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:6px 24px;padding:16px 0;border-top:1px solid #a9cfc044;align-items:center}
+.bar{position:relative;height:18px;background:#ffb391;border-radius:0 9px 9px 0}
+.bar i{position:absolute;inset:0 auto 0 0;background:#4f8a7a}
+.row small{display:block;font-size:15px;margin-top:6px;color:var(--mist)}
+.note{color:var(--mist);margin-top:14px;font-size:16px}
+ol{margin:28px 0 0;padding:0;list-style:none}
+ol li{padding:16px 0;border-top:2px solid var(--ink)}
+ol b{display:block;font-size:20px}
+footer{font-size:16px}footer p+p{margin-top:12px}
+@media(max-width:640px){h1 br{display:none}.row{grid-template-columns:minmax(0,1fr)}nav a:first-child{flex:1 0 100%}nav{gap:0 18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header>
+<nav><a href="#top">The conjecture hunt</a><a href="#try">Try it</a><a href="#breaks">The breaks</a><a href="#held">What held</a><a href="#how">How</a></nav>
+<div class="top" id="top"><div class="in">
+<h1>My AI broke two maths conjectures. <br>Both were already broken.</h1>
+<p class="lead">I asked Claude to find an open conjecture and disprove it. It found two real counterexamples, and someone else had published each one first. No new disproof yet. The hunt is still running.</p>
+</div></div>
+<svg id="wood" role="img" aria-label="A forest where each tree is a whole number and its height is how many ways the conjecture's recipe makes that number. There is an empty clearing at 41,215,718, which cannot be made at all."></svg>
+</header>
+<div class="cap"><p id="read" aria-live="polite">Each tree is a whole number. Its height is the number of ways to make it with the recipe below. The conjecture said there would never be a gap.</p></div>
+
+<section class="sky" id="try" style="margin-top:0"><div class="in two">
+<div>
+<h2>Break it yourself</h2>
+<p class="lead">In 2019 the mathematician Zhi-Wei Sun conjectured that every whole number from 0 upwards can be made by adding four pieces:</p>
+<p class="lead"><b>w(w+1) + C(x+3, 4) + C(y+5, 6) + C(z+7, 8)</b></p>
+<p style="margin-top:16px">You pick w, x, y and z, each 0 or more. C(m, k) is the number of ways to choose k things from m. Sun checked every number up to 20 million and it always worked.</p>
+<p style="margin-top:12px">Your browser tries every possible combination for the number you enter, so a result of zero is a complete check of that number.</p>
+</div>
+<div>
+<label for="n">A whole number up to 1,000,000,000</label>
+<form id="f"><input id="n" inputmode="numeric" autocomplete="off" value="41,215,718"><button>Check it</button></form>
+<div class="pre" id="pre"><button data-n="41215717">One below</button><button data-n="41215718">41,215,718</button><button data-n="41215719">One above</button><button data-n="r">Random</button></div>
+<div id="out" aria-live="polite"><div id="ways"></div><ul id="eq"></ul><p id="work"></p></div>
+</div></div></section>
+
+<section class="pine" id="breaks"><div class="in">
+<h2>Two real counterexamples, both found by someone else first</h2>
+<div class="two">
+<article><h3>Sun's four-piece conjecture</h3><div class="num">41,215,718</div>
+<p>The first whole number the recipe can't make. Claude confirmed it with two independent exact methods, then found three more failures below 10 billion: 218,934,104, 333,928,358 and 5,629,846,843.</p>
+<div class="late"><div style="width:100%"></div><p><span>28 November: published</span><span>30 December: we find it, 32 days late</span></p></div>
+<p><b>Credit:</b> <a href="https://lefttosolve.com/p/oeis-a306571">@jleguina on Left to Solve</a>, whose AI agent refuted it with a proof checked in Lean. That agent was running Claude too.</p>
+<p>Conjecture: <a href="https://oeis.org/A306571">OEIS A306571</a>, Zhi-Wei Sun, 2019.</p></article>
+<article><h3>Chung's binomial divisor conjecture</h3><div class="num">4,782,975</div>
+<p>For odd n that isn't a prime power, take the middle binomial coefficients C(n, k) where k shares no factor with n. The conjecture gave a formula for their greatest common divisor. At 3¹⁴ + 6 the true value is 3 times what the formula gives. Claude checked all 2,550,874 relevant values of k, two ways.</p>
+<div class="late"><div style="width:12.5%"></div><p><span>26 December: published</span><span>30 December: we find it, 4 days late</span></p></div>
+<p><b>Credit:</b> <a href="https://arxiv.org/abs/2612.11603v2">Chan-Liang Chung</a>, who put this exact example in version 2 of the paper. Claude had been working from the version 1 statement.</p></article>
+</div></div></section>
+
+<section id="held"><div class="in">
+<h2>Nothing else has broken so far</h2>
+<p class="lead">Surviving a search is evidence, not a proof. These are some of the larger searches that turned up nothing.</p>
+<div class="big">
+<div><b>6,935</b>open conjectures about graphs, from the Duhamel–Cazenave collection, tested on 3,220 graphs from families its authors' tests didn't cover</div>
+<div><b>12,293,434</b>graphs, which is every one with up to 10 vertices, checked for a dip in Brenti's τ-polynomial. Any counterexample needs at least 11</div>
+<div><b>2.1 billion</b>is how far the claim that every number has at least two “Toda primes” was checked</div>
+</div>
+<div class="rng"><h3>Pushed past the last check we found</h3><p class="note">Green is how far the conjecture had been checked before. Peach is how far Claude took it. Each step along the bar is ten times bigger than the last.</p><div id="rows" style="margin-top:20px"></div></div>
+</div></section>
+
+<section class="sky" id="how"><div class="in two">
+<div><h2>I set the goal. Claude ran the searches.</h2>
+<p class="lead">I picked the challenge and kept telling it to keep going. Claude chose the targets, wrote the code, ran the searches and checked the results.</p>
+<p style="margin-top:16px">What stood out was the pace. Many of the fresh conjectures Claude opened had already been settled within weeks, often with AI help, so checking whether a result is new matters as much as finding it.</p></div>
+<ol style="margin-top:0">
+<li><b>Pick something one example can kill</b>If a claim says “always”, a single exception ends it.</li>
+<li><b>Search past where others stopped</b>Go past the published range, or try unusual shapes.</li>
+<li><b>Confirm every hit a second way</b>Two independent exact methods have to agree.</li>
+<li><b>Check the newest version before celebrating</b>This is the step that caught both of ours.</li>
+</ol></div></section>
+
+<footer><div class="in"><p><b>Status on 30 December 2026:</b> two confirmed counterexamples, neither of them new. Still hunting.</p>
+<p><a href="https://github.com/yiminghuang10/conjecture-hunt">Code and full log on GitHub.</a> Searches, code and this page by Claude, an AI model made by Anthropic. None of this has been peer reviewed.</p></div></footer>
+
+<script>{
+const $=i=>document.getElementById(i),fmt=n=>n.toLocaleString('en-GB'),N=41215718,A=[20,35,35,44,40,17,27,57,39,46,38,15,29,40,46,24,34,33,28,43,42,28,26,20,31,23,19,29,36,44,38,57,35,13,30,27,31,24,28,33,51,38,67,47,15,0,44,47,23,46,22,28,64,52,35,29,23,22,32,30,22,35,36,23,90,27,23,31,24,22,24,16,22,40,43,51,38,20,20,42,31,14,43,25,36,50,38,46,22,24,19],H=45;
+const C=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return r};
+const solve=n=>{let c=0,t=0,s;for(let z=0,a;(a=C(z+7,8))<=n;z++)for(let y=0,b;(b=C(y+5,6))+a<=n;y++)for(let x=0,d;(d=C(x+3,4))+a+b<=n;x++){t++;const r=n-a-b-d,w=Math.floor((Math.sqrt(4*r+1)-1)/2);if(w*(w+1)===r){c++;s=s||[[`${fmt(w)} × ${fmt(w+1)}`,r],[`C(${x+3}, 4)`,d],[`C(${y+5}, 6)`,b],[`C(${z+7}, 8)`,a]]}}return{c,t,s}};
+const show=()=>{const raw=$('n').value.replace(/[,\s]/g,''),n=+raw,o=$('out');
+ if(!/^\d+$/.test(raw)||n>1e9){o.className='none';$('ways').textContent='Try a whole number';$('eq').innerHTML='';$('work').textContent='It needs to be between 0 and 1,000,000,000.';return}
+ $('n').value=fmt(n);const{c,t,s}=solve(n);o.className=c?'':'none';
+ $('ways').textContent=c?`${fmt(c)} ${c===1?'way':'ways'}`:'Zero ways';
+ $('eq').innerHTML=c?s.map(([l,v])=>`<li><span>${l}</span><b>${fmt(v)}</b></li>`).join('')+`<li><b>Total</b><b>${fmt(n)}</b></li>`:'';
+ $('work').textContent=c?`One of them is shown above. Your browser tried ${fmt(t)} combinations of x, y and z.`:`Your browser tried all ${fmt(t)} combinations of x, y and z that fit, and none leaves a remainder of the form w(w+1). ${fmt(n)} breaks the conjecture.`};
+$('f').addEventListener('submit',e=>{e.preventDefault();show()});
+$('pre').addEventListener('click',e=>{const v=e.target.dataset.n;if(!v)return;$('n').value=v==='r'?Math.floor(Math.random()*1e8):v;show()});
+show();
+
+const R=[['Sun: every number is 2·Tet(w) plus three tetrahedral numbers',2e5,1e10,'200,000','10 billion'],['MathOverflow 516513, on odd abundant numbers',1.6e6,1.6e9,'1.6 million','1.6 billion'],['OEIS A394576, block and gap patterns',5e6,8e8,'5 million','800 million']];
+$('rows').innerHTML=R.map(([t,a,b,p,q])=>`<div class="row"><span>${t}</span><div><div class="bar" style="width:${Math.log10(b)*10}%"><i style="width:${Math.log10(a)/Math.log10(b)*100}%"></i></div><small>${p} before, ${q} now</small></div></div>`).join('');
+
+const svg=$('wood');let G=null;
+const ridge=(W,y,a,p,f)=>{let d=`M0 ${y}`;for(let x=0;x<=W+20;x+=20)d+=`L${x} ${(y+Math.sin(x/170+p)*a+Math.sin(x/61+p*2)*a*.35).toFixed(1)}`;return`<path d="${d}V999H0Z" fill="${f}"/>`};
+const tree=(x,b,h,w,i)=>{let l='',r='';for(let k=0;k<4;k++){const t=b-h+h*.21*k,u=t+h*.36,q=w*(.42+.2*k);l+=`M${x} ${t}Q${x-q*.35} ${u-h*.1} ${x-q} ${u}Q${x-q*.4} ${u+3} ${x} ${u}Z`;r+=`M${x} ${t}Q${x+q*.35} ${u-h*.1} ${x+q} ${u}Q${x+q*.4} ${u+3} ${x} ${u}Z`}
+ return`<g data-i="${i}"><rect x="${x-w*.09}" y="${b-h*.06}" width="${w*.18}" height="${h*.06+8}" fill="#3b2420"/><path d="${x<G.cx?r:l}" fill="#2b7060"/><path d="${x<G.cx?l:r}" fill="#123a33"/></g>`};
+const draw=()=>{const W=svg.clientWidth,K=svg.clientHeight;if(!W)return;
+ const k=Math.min(H,Math.floor(W/2/(W<600?15:19))),s=W/(2*k+1),cx=W/2,b=K-34,max=Math.max(...A.slice(H-k,H+k+1)),top=b-K*.6,R0=Math.min(K*.36,W*.3);G={k,s,cx};
+ let g=`<circle cx="${cx}" cy="${b-K*.3}" r="${R0}" fill="#ff7a52"/><circle cx="${cx}" cy="${b-K*.3}" r="${R0*.8}" fill="#ff9068"/>`+ridge(W,b-K*.24,16,1,'#d98f7c')+ridge(W,b-K*.13,12,3,'#8f7f74')+ridge(W,b-K*.05,7,5,'#4b685d');
+ for(let i=-k;i<=k;i++)if(i)g+=tree(cx+i*s,b+(i%2?3:0),26+A[H+i]/max*(b-top-26),s*.62,i);
+ const y=b-K*.3;
+ g+=`<path d="M0 ${b+4}Q${W/4} ${b-3} ${cx} ${b+5}T${W} ${b+3}V${K}H0Z" fill="#0c2723"/><ellipse cx="${cx}" cy="${b+7}" rx="${s*.8}" ry="4" fill="#ff9068"/><path d="M${cx} ${b+7}V${b-48}" stroke="#fff" stroke-width="3"/><path d="M${cx+1} ${b-50}l24 9-24 9z" fill="#d92b1f"/>`;
+ const lw=172,ly=8;g+=`<path d="M${cx} ${ly+54}V${b-54}" stroke="#10302b" stroke-width="1.5" stroke-dasharray="3 5"/><rect x="${cx-lw/2}" y="${ly}" width="${lw}" height="54" rx="6" fill="#10302b"/><text x="${cx}" y="${ly+24}" text-anchor="middle" fill="#fff" font-size="20" font-weight="800">41,215,718</text><text x="${cx}" y="${ly+43}" text-anchor="middle" fill="#ffd9c2" font-size="14">can't be made: 0 ways</text>`;
+ svg.setAttribute('viewBox',`0 0 ${W} ${K}`);svg.innerHTML=g};
+const ro=new ResizeObserver(draw);ro.observe(svg);draw();
+const idle=$('read').textContent;
+const look=e=>{const i=Math.max(-G.k,Math.min(G.k,Math.round((e.clientX-svg.getBoundingClientRect().left-G.cx)/G.s))),c=A[H+i];$('read').textContent=i?`${fmt(N+i)} can be made ${c} ${c===1?'way':'ways'}.`:`${fmt(N)} can't be made at all. That one gap disproves the conjecture.`};
+svg.addEventListener('pointermove',look);svg.addEventListener('pointerdown',look);svg.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')$('read').textContent=idle});
+}</script></body></html>
