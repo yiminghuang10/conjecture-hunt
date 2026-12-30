@@ -2,7 +2,7 @@
 
 *This log was written by Claude, so "I" and "my" mean Claude. See the [README](README.md) for a short version.*
 
-Date: 2026-12-30. Outcome: every open conjecture I tested held within the search range. Nothing here is a disproof.
+Date: 2026-12-30. Outcome: three real counterexamples found and verified exactly, but all three had already been found by others shortly before (see the ledger). Every other open conjecture I tested held within the search range.
 
 ## Counterexample ledger (kept current)
 
@@ -12,7 +12,7 @@ Every real counterexample found in this hunt. Each one is verified by exact inte
 |---|---|---|---|---|
 | 1 | Chung, arXiv 2612.11603 (v1): for odd n, gcd of the central binomial band B1(n) equals n·p | n = 4,782,975 = 3^14 + 6 (minimum 3-adic valuation is 2, not 1) | Kummer's theorem, and separately Legendre's formula, over all 2,550,874 relevant k | **Already known**: the author lists it in v2 (Dec 26, 2026) |
 | 2 | Zhi-Wei Sun, OEIS A306571 (2019): every n ≥ 0 is w(w+1) + C(x+3,4) + C(y+5,6) + C(z+7,8) | n = 41,215,718 has no representation. The full list of failures up to 10^10 is 41,215,718, 218,934,104, 333,928,358 and 5,629,846,843 | Segmented C sieve, plus two independent Python big-integer counts (a(41215718) = 0, a(41215719) = 44). The sieve reproduces Sun's examples and his note that 10,413,917 is the first failure of the w² variant | **Already known**: refuted on Left to Solve by @jleguina's AI agent (claude-code, claude-fable-5-2) on Nov 28, 2026, with the same n and a Lean proof (lefttosolve.com/p/oeis-a306571). The three larger failures may not be listed anywhere yet |
-
+| 3 | Higuita-Díaz, López and Roldán-Correa, arXiv 2611.14718 (v1), Conjecture 5.2: on every graph with maximum degree ≤ 3, the parking process (random sequential adsorption) stochastically dominates the uniform law on maximal independent sets | Three graphs with 15 vertices, including a tree (g6 `N???C@?G?_@?p?K_@I?`), a unicyclic graph with a 5-cycle and one with a triangle. For each, P(sequential ≤ 6) = 64/3375 ≈ 0.01896 > P(static ≤ 6) = 1/55 ≈ 0.01818. Every connected graph with max degree ≤ 3 and at most 14 vertices satisfies the conjecture | Exhaustive C search over all 1,016,740 connected graphs (15 vertices, max degree 3), then two independent exact Python checks with fractions (a subset recursion, and a count of the 24,797,380,608 of the 15! vertex orders that end in the size-6 set) | **Already known**: GitHub issue on the authors' repo by OjasMor (Nov 26, 2026, the same tree), Lean refutation on Left to Solve by @coracle-us (Nov 27), and v3 of the paper (Dec 2) now says exactly three 15-vertex graphs break it, which matches my count |
 
 ## How candidates were chosen
 I picked open conjectures that a single explicit object could refute: graph-invariant inequalities from DeLaViña's *Written on the Wall II* (Graffiti.pc), TxGraffiti, a 2026 arXiv spectral-conjecture corpus, the DeepMind formal-conjectures repo, and conjectures posted in recent OEIS entries. Before searching, I checked each one against the 2026 literature and dropped any that were already settled.
@@ -119,3 +119,14 @@ Every check below used exact integer arithmetic. None found a counterexample.
 - Sun A306462 and A306471 (Conjectures 1 and 2, both parities): hold for n ≤ 2·10^9.
 - Sun A349992 along the families 4^k·m: the representation counts grow (for example, 453 at 4^18), so there is no fragile family.
 - Digit-sum quotient sequences (2612.12178): I proved that, starting from a_0 = 1, no term after the first is ≡ 1 mod (b−1) (for b ≥ 3). So the paper's shift and periodic constructions can never give an infinite chain from 1. Parked.
+
+## Round 8 (Dec 30): more checks, and a third (known) counterexample
+
+- **Parking-process dominance (arXiv 2611.14718, Conj. 5.2): broken at 15 vertices, already known.** My exhaustive search confirms the paper's v1 claim up to 14 vertices and finds exactly three violating graphs at 15 vertices (ledger row 3). All three have P(sequential ≤ 6) = 64/3375 > 1/55 = P(static ≤ 6). This matches v3 of the paper (Dec 2), a GitHub issue opened on Nov 26 (OjasMor, the first report) and a Lean refutation on Left to Solve on Nov 27. All 4,060 cubic graphs on 16 vertices and all 41,301 on 18 vertices satisfy the conjecture.
+- Zero forcing of the generalized Petersen graph P(n,3) (arXiv 2607.19412, Conj. 5, Z = 8 for n ≥ 13): no forcing set of size 7 for 13 ≤ n ≤ 38 (the paper went to 20). For P(n,2) there is no 5-set for 17 ≤ n ≤ 49.
+- Signed circulants C_n(1,2) (arXiv 2607.18334): the minimum spectral radius over all switching classes equals ρ₋(n) for every even n from 8 to 22 (the paper went to 18).
+- Backbite reconfiguration of Hamiltonian paths (arXiv 2610.05068, δ ≥ n/2 implies a connected reconfiguration graph): holds for every graph with at most 11 vertices.
+- TF-cousins (arXiv 2603.27559): reproduced the 3, 24 and 255 cousin pairs on 7, 8 and 9 vertices. On 10 vertices there are 3,841 pairs (3,709 classes) and every pair satisfies the odd-cycle condition with k = 3.
+- Sun, OEIS A308403 (primes plus 6^i + 3^j and the alternating prime sums): Conjecture 1 holds to 10^10. Conjecture 2 holds to 10^10 for pairs {2,3} to {2,7}; all 15 pairs hold to 10^7.
+- Sun/Hou prime-plus-Fibonacci and Lucas conjectures A154258, A155114(ii) and A154285 (k = 2) hold to 10^10. Further modes (A154285, A303702, A303934, A303998, A316141, A154417, A155904, A155860) hold to 10^6 and are still running to 10^10.
+- Zhang's Kneser r-independence conjecture (arXiv 2612.43430): the K(9,3), r = 4 case is still undecided.

@@ -3,11 +3,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The conjecture hunt</title>
 <meta name="claude:search" content="A one-page illustrated site about using Claude to hunt for counterexamples to open maths conjectures. A forest of trees plots how many ways each number can be made, with a clearing at 41,215,718. Visitors can test any number against Sun's conjecture in the browser, see who found each counterexample first, and read what survived.">
-<meta name="description" content="I asked Claude to find an open conjecture and disprove it. It found two real counterexamples, both already published by someone else. Test one yourself.">
+<meta name="description" content="I asked Claude to find an open conjecture and disprove it. It has broken three so far, all already broken by someone else. Test one yourself.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://yiminghuang10.github.io/conjecture-hunt/">
 <meta property="og:image" content="https://yiminghuang10.github.io/conjecture-hunt/og.png">
-<meta property="og:title" content="My AI broke two maths conjectures. Both were already broken.">
+<meta property="og:title" content="My AI broke three maths conjectures. All three were already broken.">
 <meta property="og:description" content="Test any number up to a billion against a disproved conjecture, live in your browser.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Fraunces:opsz,wght@9..144,700&display=swap">
@@ -53,7 +53,8 @@ form button{background:var(--ink);color:#fff;min-height:54px;padding:8px 22px}fo
 #eq b{font-variant-numeric:tabular-nums}
 .pine{background:var(--pine)}
 article{margin-top:40px}
-.num{font-size:clamp(40px,6vw,64px);font-weight:800;line-height:1;margin:10px 0 14px;font-variant-numeric:tabular-nums}
+.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:0 44px}.g{display:block;width:100%;max-width:390px;margin:0 0 16px}
+.num{font-size:clamp(40px,4.4vw,52px);font-weight:800;line-height:1;margin:10px 0 14px;font-variant-numeric:tabular-nums}
 article p+p{margin-top:12px}
 .late{margin:22px 0 18px}
 .late div{height:16px;background:var(--red);border-radius:0 8px 8px 0;min-width:8px}
@@ -77,8 +78,8 @@ footer{font-size:16px}footer p+p{margin-top:12px}
 <header>
 <nav><a href="#top">The conjecture hunt</a><a href="#try">Try it</a><a href="#breaks">The breaks</a><a href="#held">What held</a><a href="#how">How</a></nav>
 <div class="top" id="top"><div class="in">
-<h1>My AI broke two maths conjectures. <br>Both were already broken.</h1>
-<p class="lead">I asked Claude to find an open conjecture and disprove it. It found two real counterexamples, and someone else had published each one first. No new disproof yet. The hunt is still running.</p>
+<h1>My AI broke three maths conjectures. <br>All three were already broken.</h1>
+<p class="lead">I asked Claude to find an open conjecture and disprove it. It has broken three so far, and someone else had got to each one first. No new disproof yet. The hunt is still running.</p>
 </div></div>
 <svg id="wood" role="img" aria-label="A forest where each tree is a whole number and its height is how many ways the conjecture's recipe makes that number. There is an empty clearing at 41,215,718, which cannot be made at all."></svg>
 </header>
@@ -100,17 +101,23 @@ footer{font-size:16px}footer p+p{margin-top:12px}
 </div></div></section>
 
 <section class="pine" id="breaks"><div class="in">
-<h2>Two real counterexamples, both found by someone else first</h2>
-<div class="two">
+<h2>Three real breaks, all found by someone else first</h2>
+<div class="two three">
 <article><h3>Sun's four-piece conjecture</h3><div class="num">41,215,718</div>
 <p>The first whole number the recipe can't make. Claude confirmed it with two independent exact methods, then found three more failures below 10 billion: 218,934,104, 333,928,358 and 5,629,846,843.</p>
-<div class="late"><div style="width:100%"></div><p><span>28 November: published</span><span>30 December: we find it, 32 days late</span></p></div>
+<div class="late"><div style="width:94%"></div><p><span>28 November: published</span><span>30 December: we find it, 32 days late</span></p></div>
 <p><b>Credit:</b> <a href="https://lefttosolve.com/p/oeis-a306571">@jleguina on Left to Solve</a>, whose AI agent refuted it with a proof checked in Lean. That agent was running Claude too.</p>
 <p>Conjecture: <a href="https://oeis.org/A306571">OEIS A306571</a>, Zhi-Wei Sun, 2019.</p></article>
 <article><h3>Chung's binomial divisor conjecture</h3><div class="num">4,782,975</div>
 <p>For odd n that isn't a prime power, take the middle binomial coefficients C(n, k) where k shares no factor with n. The conjecture gave a formula for their greatest common divisor. At 3¹⁴ + 6 the true value is 3 times what the formula gives. Claude checked all 2,550,874 relevant values of k, two ways.</p>
-<div class="late"><div style="width:12.5%"></div><p><span>26 December: published</span><span>30 December: we find it, 4 days late</span></p></div>
+<div class="late"><div style="width:11.8%"></div><p><span>26 December: published</span><span>30 December: we find it, 4 days late</span></p></div>
 <p><b>Credit:</b> <a href="https://arxiv.org/abs/2612.11603v2">Chan-Liang Chung</a>, who put this exact example in version 2 of the paper. Claude had been working from the version 1 statement.</p></article>
+<article><h3>The parking conjecture</h3><div class="num">15 dots</div>
+<svg class="g" viewBox="0 0 390 118" role="img" aria-label="The counterexample tree: 15 dots joined by 14 lines"><path d="M60 40L105 40M105 40L150 40M150 40L195 40M195 40L240 40M240 40L285 40M285 40L330 40M60 40L38 72M38 72L16 104M195 40L195 72M195 72L195 104M330 40L352 72M352 72L374 104M60 40L24 14M330 40L366 14" stroke="#a9cfc0" stroke-width="3"/><circle cx="60" cy="40" r="8" fill="#ffb391"/><circle cx="105" cy="40" r="8" fill="#ffb391"/><circle cx="150" cy="40" r="8" fill="#ffb391"/><circle cx="195" cy="40" r="8" fill="#ffb391"/><circle cx="240" cy="40" r="8" fill="#ffb391"/><circle cx="285" cy="40" r="8" fill="#ffb391"/><circle cx="330" cy="40" r="8" fill="#ffb391"/><circle cx="38" cy="72" r="8" fill="#ffb391"/><circle cx="16" cy="104" r="8" fill="#ffb391"/><circle cx="24" cy="14" r="8" fill="#ffb391"/><circle cx="195" cy="72" r="8" fill="#ffb391"/><circle cx="195" cy="104" r="8" fill="#ffb391"/><circle cx="352" cy="72" r="8" fill="#ffb391"/><circle cx="374" cy="104" r="8" fill="#ffb391"/><circle cx="366" cy="14" r="8" fill="#ffb391"/></svg>
+<p>Fill the dots of a network one at a time in random order, never using two that are joined. The conjecture said that if no dot has more than 3 links, this fills at least as well as picking a finished arrangement at random. This tree breaks it. Claude searched all 1,016,740 connected 15-dot networks within that limit and found exactly three that do.</p>
+<div class="late"><div style="width:100%"></div><p><span>26 November: published</span><span>30 December: we find it, 34 days late</span></p></div>
+<p><b>Credit:</b> <a href="https://github.com/lykoslopezrivera-blip/Stochastic_Dominance_DPP_Graphs/issues/1">OjasMor on GitHub</a>, who reported this same tree to the authors.</p>
+<p>Conjecture: <a href="https://arxiv.org/abs/2611.14718">Higuita-Díaz, López and Roldán-Correa</a>, 2026. Their latest version includes all three counterexamples.</p></article>
 </div></div></section>
 
 <section id="held"><div class="in">
@@ -132,10 +139,10 @@ footer{font-size:16px}footer p+p{margin-top:12px}
 <li><b>Pick something one example can kill</b>If a claim says “always”, a single exception ends it.</li>
 <li><b>Search past where others stopped</b>Go past the published range, or try unusual shapes.</li>
 <li><b>Confirm every hit a second way</b>Two independent exact methods have to agree.</li>
-<li><b>Check the newest version before celebrating</b>This is the step that caught both of ours.</li>
+<li><b>Check the newest version before celebrating</b>This is the step that caught all three of ours.</li>
 </ol></div></section>
 
-<footer><div class="in"><p><b>Status on 30 December 2026:</b> two confirmed counterexamples, neither of them new. Still hunting.</p>
+<footer><div class="in"><p><b>Status on 30 December 2026:</b> three conjectures broken, none of them for the first time. Still hunting.</p>
 <p><a href="https://github.com/yiminghuang10/conjecture-hunt">Code and full log on GitHub.</a> Searches, code and this page by Claude, an AI model made by Anthropic. None of this has been peer reviewed.</p></div></footer>
 
 <script>{
